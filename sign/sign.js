@@ -58,7 +58,7 @@
         "<h1>" + (state.role === "studio" ? "Countersign for <em>" + esc(couple) + "</em>" : "Welcome, <em>" + esc(couple) + "</em>.") + "</h1>" +
         "<p>" + (state.complete ? "Everyone has signed. You can download your signed copy below."
           : state.role === "studio" ? "Review the signed agreement and add your signature to complete it."
-          : "Please read your agreement below. When you're ready, initial the highlighted spots and sign at the bottom.") + "</p>" +
+          : "Please read your agreement below. Along the way, initial your package in <b>Section B</b>, then sign at the bottom.") + "</p>" +
         '<ul class="status">' + chips + "</ul>" +
       "</section>" +
       '<article class="sheet c" id="doc">' + state.html + "</article>" +
@@ -146,7 +146,9 @@
       '<div class="row"><div><label for="nm">Full legal name</label><input type="text" id="nm" autocomplete="name" value="' + esc(name) + '"></div>' +
       '<div><label for="ini">Initials</label><input type="text" id="ini" maxlength="4" value="' + esc(initialsOf(name)) + '"></div></div>' +
       (who === "studio" ? "" :
-        "<h3>3 · Initial the highlighted spots</h3><p>Tap each highlighted <b>Initial</b> button in the agreement above.</p>" +
+        "<h3>3 · Initial Section B</h3>" +
+        '<div class="disclosure" style="max-height:none;color:var(--ivory);border-color:var(--sand)"><p style="color:var(--ivory);margin:0"><b>Please scroll up to Section B (Package)</b> and tap the highlighted <b>INITIAL</b> button next to "Client initials (package and price)." This confirms your package and price.</p>' +
+        '<p style="margin:.7rem 0 0"><button type="button" id="goB" style="padding:.55rem 1rem;font-size:.75rem">Take me to Section B ↑</button> <span id="bstatus" style="color:var(--lichen);font-size:.85rem;margin-left:.4rem"></span></p></div>' +
         (needOpt ? '<div class="opts" id="opts"><p style="margin-top:1rem"><b>Portfolio and marketing use (Section ' + sectionOf("optout") + ")</b>, choose one:</p>" +
           '<label class="opt"><input type="radio" name="opt" value="none"> No restrictions: the Studio may share our images and film</label>' +
           '<label class="opt"><input type="radio" name="opt" value="private"> Private: no public use of any images or film</label>' +
@@ -183,6 +185,11 @@
     }
     var back = document.getElementById("back"); if (back) back.onclick = function () { cancelStamps(); renderPanel(); };
     document.getElementById("submit").onclick = submit;
+    var goB = document.getElementById("goB");
+    if (goB) goB.onclick = function () {
+      var t = document.querySelector('[data-stamp="init-pkg-' + signer + '"]') || document.querySelector('[data-slot="init-pkg-' + signer + '"]');
+      if (t) t.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
     check();
     document.getElementById("panel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -210,7 +217,8 @@
     if (!ini) { document.getElementById("ini").focus(); return; }
     stamped[slotName] = true;
     var slot = document.querySelector('[data-slot="' + slotName + '"]');
-    if (slot) slot.innerHTML = '<span class="signed-init">' + esc(ini) + "</span>";
+    if (slot) slot.innerHTML = '<span class="signed-init">' + esc(ini) + '</span> <button type="button" class="tap" id="backdown" style="animation:none">Done. Back to signing ↓</button>';
+    var bd = document.getElementById("backdown"); if (bd) bd.onclick = function () { bd.remove(); document.getElementById("panel").scrollIntoView({ behavior: "smooth", block: "start" }); };
     check();
   }
 
@@ -289,7 +297,8 @@
     var nm = document.getElementById("nm").value.trim(), ini = document.getElementById("ini").value.trim();
     list.push([nm.length > 1 && !!ini, "Name and initials"]);
     if (signer !== "studio") {
-      list.push([!!stamped["init-pkg-" + signer], "Initial your package and price (Section B)"]);
+      list.push([!!stamped["init-pkg-" + signer], "Initial your package and price in Section B (scroll up)"]);
+      var bs = document.getElementById("bstatus"); if (bs) bs.textContent = stamped["init-pkg-" + signer] ? "✓ Initialed" : "Not initialed yet";
       if (!state.optout) {
         var chosen = document.querySelector('input[name="opt"]:checked');
         var ok = !!chosen && (chosen.value !== "limited" || document.getElementById("optdetail").value.trim().length > 2);
