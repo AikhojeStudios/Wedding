@@ -41,15 +41,6 @@ main { max-width: 9in; margin: 0 auto; padding: 2rem 1rem 12rem; }
 @media (prefers-reduced-motion: reduce) { .c .tap.need { animation: none; } }
 .c [data-opt].chosen { background: #f1ede3; outline: 1px solid #cfcabd; }
 .c [data-opt] { padding: .1rem .3rem; }
-.c [data-opt].pick { cursor: pointer; border-left: 3px solid #e1c595; margin: .2rem 0; }
-.c [data-opt].pick:hover { background: #f3e6cf; }
-.flash { outline: 3px solid var(--sand) !important; outline-offset: 4px; transition: outline-color .3s; }
-.guide { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center; gap: 1rem;
-  background: var(--forest); border: 1px solid var(--sand); box-shadow: 0 10px 30px rgba(0,0,0,.45); padding: .6rem .6rem .6rem 1.1rem; width: min(36rem, calc(100% - 2rem)); }
-.guide span { flex: 1; font-size: .92rem; color: var(--ivory); }
-.guide b { color: var(--sand); font-weight: 500; }
-.guide button { padding: .65rem 1.1rem; white-space: nowrap; }
-.guide[hidden], .who[hidden] { display: none !important; }
 /* Signing panel */
 .panel { max-width: 8.5in; margin: 2rem auto 0; background: var(--forest); border: 1px solid var(--line); padding: 1.5rem clamp(1rem, 4vw, 2rem); }
 .panel h2 { font-family: var(--display); font-weight: 300; font-size: 1.7rem; margin: 0 0 .4rem; }
