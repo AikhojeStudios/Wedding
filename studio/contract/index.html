@@ -541,7 +541,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     const out = [];
     const note = `Aikhoje Studios - ${couple || "Wedding"} - ${label}`;
     const amount = amt.toFixed(2);
-    if (s.stripe && /^https:\/\//.test(s.stripe)) out.push(`<a href="${esc(s.stripe)}">Card or bank transfer (Stripe)</a>`);
+    if (s.stripe && /^https:\/\//.test(s.stripe)) out.push(`<a href="${esc(s.stripe)}">Pay ${money(amt)} online (card, via Stripe)</a>`);
     if (s.paypal) {
       const h = s.paypal.replace(/^@/, "").replace(/^https?:\/\/(www\.)?paypal\.me\//i, "");
       out.push(`<a href="https://paypal.me/${encodeURIComponent(h)}/${amount}USD">PayPal</a>`);
@@ -556,7 +556,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
 
   function methodsSentence(s) {
     const m = [];
-    if (s.stripe) m.push("card or bank transfer (ACH) through Stripe");
+    if (s.stripe) m.push("card or another option offered at checkout through Stripe");
     if (s.paypal) m.push("PayPal");
     if (s.venmo) m.push("Venmo (business profile @" + esc(s.venmo.replace(/^@/, "")) + ")");
     if (s.zelle) m.push("Zelle to " + esc(s.zelle));
@@ -1215,6 +1215,8 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
   refreshBookings("");
   $("docDate").value = today();
   SETTINGS.forEach((k) => { const v = store.get("acb_" + k); if (v) $(k).value = v; });
+  // Studio's standard Stripe payment link ("customers choose what to pay"), used unless this device overrides it.
+  if (!$("stripe").value) $("stripe").value = "https://buy.stripe.com/cNi28raZK90C9Mi22jeAg01";
   $("llc").checked = store.get("acb_llc") === "1";
   let draft = null;
   try { draft = JSON.parse(store.get("acb_draft") || "null"); } catch (e) { draft = null; }
