@@ -1222,7 +1222,8 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
       const list = d.contracts || [];
       if (!list.length) { $("contracts-list").innerHTML = `<p class="hint" style="margin:0">No signing requests yet.</p>`; return; }
       $("contracts-list").innerHTML = list.slice(0, 12).map((c) => {
-        const wd = c.wdate ? new Date(c.wdate + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "date TBD";
+        const wdd = c.wdate ? new Date(/T/.test(String(c.wdate)) ? new Date(c.wdate).getTime() + 12 * 3600e3 : c.wdate + "T12:00:00") : null;
+        const wd = wdd && !isNaN(wdd) ? wdd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "date TBD";
         const canCounter = c.status === "Signed by client";
         return `<div class="creq"><b>${esc(c.couple)}</b> · ${esc(wd)}<span class="st">${esc(c.status)}</span>` +
           `<div class="btnrow"><button type="button" data-copy="${esc(c.clientUrl)}" data-label="Copy client link">Copy client link</button>` +
