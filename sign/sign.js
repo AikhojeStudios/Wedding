@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var SERVICE = "https://script.google.com/macros/s/CONTRACTS_SERVICE_ID/exec";
+  var SERVICE = "https://script.google.com/macros/s/AKfycbzA7gng4mJnf4qvrOQDRUC-Mx_EGaYeZEkJ4xB9e68rKjTpNIsuFBIvmG3yWtvLxkUZDg/exec";
 
   var app = document.getElementById("app");
   var token = new URLSearchParams(location.search).get("t") || "";
