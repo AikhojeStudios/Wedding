@@ -60,11 +60,27 @@
           : state.role === "studio" ? "Review the signed agreement and add your signature to complete it."
           : "Please read your agreement below. When you're ready, initial the highlighted spots and sign at the bottom.") + "</p>" +
         '<ul class="status">' + chips + "</ul>" +
+        startButtons() +
       "</section>" +
       '<article class="sheet c" id="doc">' + state.html + "</article>" +
       '<section class="panel" id="panel"></section>';
     fillSigned();
+    guide(null);
     renderPanel();
+    document.querySelectorAll("#start [data-who]").forEach(function (b) { b.onclick = function () { startSigning(b.getAttribute("data-who")); }; });
+  }
+
+  function openSigners() {
+    return ["c1", "c2"].filter(function (w) { return (w === "c1" || state.meta.c2) && !state.signers[w]; });
+  }
+
+  /* "Who's signing?" buttons right under the welcome, so signing starts at the top of the agreement. */
+  function startButtons() {
+    if (state.complete || state.role === "studio") return "";
+    var open = openSigners();
+    if (!state.meta.c2 || !open.length) return "";
+    return '<div class="who" id="start" style="justify-content:center;margin-top:1.4rem">' +
+      open.map(function (w) { return '<button class="primary" data-who="' + w + '">I\'m ' + esc(first(label(w))) + ", start signing</button>"; }).join("") + "</div>";
   }
 
   /* Show signatures, initials and the opt-out choice that are already on file. */
@@ -111,7 +127,7 @@
       if (!clientsDone()) { panel.innerHTML = "<h2>Waiting for the clients</h2><p>You'll get an email as soon as they've signed. Then you can countersign here.</p>"; return; }
       startSigning("studio"); return;
     }
-    var open = ["c1", "c2"].filter(function (w) { return (w === "c1" || state.meta.c2) && !state.signers[w]; });
+    var open = openSigners();
     if (!open.length) {
       panel.innerHTML = '<div class="done-box"><h2>Thank you, you\'re signed!</h2><p>Aikhoje Studios will countersign shortly, and the fully signed copy will be emailed to you.</p>' +
         (state.payHtml ? payBox(state.payHtml) : "") + "</div>";
@@ -181,10 +197,23 @@
         showOptout(document.getElementById("doc"), "limited", this.value, ini.value); check();
       };
     }
-    var back = document.getElementById("back"); if (back) back.onclick = function () { cancelStamps(); renderPanel(); };
+    var back = document.getElementById("back"); if (back) back.onclick = function () { cancelStamps(); guide(null); renderPanel(); var st = document.getElementById("start"); if (st) st.hidden = false; };
     document.getElementById("submit").onclick = submit;
+    var start = document.getElementById("start"); if (start) start.hidden = true;
+    if (needOpt) {
+      document.querySelectorAll("#doc [data-opt]").forEach(function (row) {
+        row.classList.add("pick"); row.setAttribute("role", "button"); row.setAttribute("tabindex", "0");
+        var choose = function () {
+          var r = document.querySelector('input[name="opt"][value="' + row.getAttribute("data-opt") + '"]');
+          if (r) { r.checked = true; r.onchange(); }
+          if (row.getAttribute("data-opt") === "limited") document.getElementById("optdetail").focus({ preventScroll: true });
+        };
+        row.onclick = choose;
+        row.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } };
+      });
+    }
     check();
-    document.getElementById("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    goNext();
   }
 
   function sectionOf(slot) {
@@ -214,6 +243,7 @@
     check();
   }
 
+
   function refreshStamps() {
     var ini = document.getElementById("ini").value.trim();
     Object.keys(stamped).forEach(function (s) {
@@ -226,6 +256,7 @@
   function cancelStamps() {
     var slot = document.querySelector('[data-slot="init-pkg-' + signer + '"]'); if (slot) slot.innerHTML = "______";
     if (!state.optout) showOptout(document.getElementById("doc"), "", "", "");
+    document.querySelectorAll("#doc [data-opt].pick").forEach(function (row) { row.classList.remove("pick"); row.onclick = null; row.onkeydown = null; row.removeAttribute("role"); row.removeAttribute("tabindex"); });
   }
 
   /* ───────── Signature pad ───────── */
@@ -283,22 +314,52 @@
   }
 
   /* ───────── Checklist & submit ───────── */
+  /* Steps in the order they appear on the page: [done, label, element to jump to]. */
   function needs() {
     var list = [];
-    list.push([document.getElementById("consent").checked, "Agree to sign electronically"]);
     var nm = document.getElementById("nm").value.trim(), ini = document.getElementById("ini").value.trim();
-    list.push([nm.length > 1 && !!ini, "Name and initials"]);
     if (signer !== "studio") {
-      list.push([!!stamped["init-pkg-" + signer], "Initial your package and price (Section B)"]);
+      list.push([!!stamped["init-pkg-" + signer], "Initial your package and price (Section B)",
+        document.querySelector('[data-stamp="init-pkg-' + signer + '"]') || document.querySelector('[data-slot="init-pkg-' + signer + '"]')]);
       if (!state.optout) {
         var chosen = document.querySelector('input[name="opt"]:checked');
-        var ok = !!chosen && (chosen.value !== "limited" || document.getElementById("optdetail").value.trim().length > 2);
-        list.push([ok, "Choose a portfolio option"]);
+        var limitedOk = !chosen || chosen.value !== "limited" || document.getElementById("optdetail").value.trim().length > 2;
+        list.push([!!chosen && limitedOk, chosen && !limitedOk ? "Describe your portfolio limits" : "Choose a portfolio option (Section " + sectionOf("optout") + ")",
+          chosen && !limitedOk ? document.getElementById("optdetail") : document.querySelector('#doc [data-slot="optout"]')]);
       }
-      list.push([document.getElementById("readall").checked, "Confirm you've read every page"]);
     }
-    list.push([pad && pad.has(), "Add your signature"]);
+    list.push([document.getElementById("consent").checked, "Agree to sign electronically", document.getElementById("consent")]);
+    list.push([nm.length > 1 && !!ini, "Add your name and initials", document.getElementById("nm")]);
+    if (signer !== "studio") list.push([document.getElementById("readall").checked, "Confirm you've read every page", document.getElementById("readall")]);
+    list.push([pad && pad.has(), "Add your signature", document.getElementById("padwrap")]);
     return list;
+  }
+
+  /* Bottom guide bar: always shows the next step, with a button that jumps to it. */
+  function guide(step) {
+    var g = document.getElementById("guide");
+    if (!g) {
+      g = document.createElement("div"); g.id = "guide"; g.className = "guide noprint"; g.setAttribute("role", "status");
+      g.innerHTML = '<span id="guide-text"></span><button type="button" class="primary" id="guide-go">Go</button>';
+      document.body.appendChild(g);
+      document.getElementById("guide-go").onclick = goNext;
+    }
+    if (!step) { g.hidden = true; return; }
+    g.hidden = false;
+    document.getElementById("guide-text").innerHTML = step.done ? "All set. <b>Sign the agreement</b>" : "Next: <b>" + esc(step.text) + "</b>";
+    document.getElementById("guide-go").textContent = step.done ? "Go to Sign" : "Go";
+  }
+
+  function nextStep() {
+    var n = needs().filter(function (x) { return !x[0]; })[0];
+    return n ? { text: n[1], el: n[2] } : { done: true, el: document.getElementById("submit") };
+  }
+
+  function goNext() {
+    var st = nextStep(); if (!st.el) return;
+    st.el.scrollIntoView({ behavior: "smooth", block: "center" });
+    st.el.classList.add("flash"); setTimeout(function () { st.el.classList.remove("flash"); }, 1600);
+    if (/^(INPUT|TEXTAREA)$/.test(st.el.tagName) && st.el.type === "text") setTimeout(function () { st.el.focus({ preventScroll: true }); }, 450);
   }
 
   function check() {
@@ -307,6 +368,7 @@
     todo.innerHTML = list.map(function (n) { return '<li class="' + (n[0] ? "ok" : "") + '">' + (n[0] ? "✓ " : "") + esc(n[1]) + "</li>"; }).join("");
     btn.disabled = !list.every(function (n) { return n[0]; });
     document.querySelectorAll(".tap.need").forEach(function (t) { if (stamped[t.getAttribute("data-stamp")]) t.classList.remove("need"); });
+    guide(nextStep());
   }
 
   function submit() {
