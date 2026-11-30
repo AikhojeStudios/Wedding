@@ -58,12 +58,13 @@
         "<h1>" + (state.role === "studio" ? "Countersign for <em>" + esc(couple) + "</em>" : "Welcome, <em>" + esc(couple) + "</em>.") + "</h1>" +
         "<p>" + (state.complete ? "Everyone has signed. You can download your signed copy below."
           : state.role === "studio" ? "Review the signed agreement and add your signature to complete it."
-          : "Please read your agreement below. Along the way, initial your package in <b>Section B</b>, then sign at the bottom.") + "</p>" +
+          : "Please read your agreement below. As you go, tap <b>Initial</b> in Section B to confirm your package, then sign at the bottom.") + "</p>" +
         '<ul class="status">' + chips + "</ul>" +
       "</section>" +
       '<article class="sheet c" id="doc">' + state.html + "</article>" +
       '<section class="panel" id="panel"></section>';
     fillSigned();
+    if (state.role === "client" && !state.complete) placeInitialButtons();
     renderPanel();
   }
 
@@ -129,7 +130,7 @@
   }
 
   function startSigning(who) {
-    signer = who; stamped = {};
+    signer = who;
     var name = who === "studio" ? "Aigbokhai Aikhoje" : label(who);
     var needOpt = who !== "studio" && !state.optout;
     var panel = document.getElementById("panel");
@@ -203,36 +204,43 @@
 
   function optLabel(c) { return c === "none" ? "No restrictions" : c === "private" ? "Private" : "Limited"; }
 
-  /* Initial buttons inside the document for this signer. */
+  /* Initial buttons in Section B, live from the moment the page opens, one per partner who hasn't signed yet. */
   function placeInitialButtons() {
-    var slot = document.querySelector('[data-slot="init-pkg-' + signer + '"]');
-    if (slot) {
-      slot.innerHTML = '<button type="button" class="tap need" data-stamp="init-pkg-' + signer + '">Initial</button>';
-      slot.querySelector("button").onclick = function () { stamp("init-pkg-" + signer); };
-    }
+    ["c1", "c2"].forEach(function (w) {
+      if ((w === "c2" && !state.meta.c2) || state.signers[w]) return;
+      var slotName = "init-pkg-" + w, slot = document.querySelector('[data-slot="' + slotName + '"]');
+      if (!slot) return;
+      if (stamped[slotName]) { slot.innerHTML = '<span class="signed-init">' + esc(initialsFor(w)) + "</span>"; return; }
+      var who = state.meta.c2 ? " (" + esc(first(label(w))) + ")" : "";
+      slot.innerHTML = '<button type="button" class="tap need" data-stamp="' + slotName + '">Initial' + who + "</button>";
+      slot.querySelector("button").onclick = function () { stamp(slotName, w); };
+    });
   }
 
-  function stamp(slotName) {
-    var ini = document.getElementById("ini").value.trim();
-    if (!ini) { document.getElementById("ini").focus(); return; }
+  function initialsFor(w) {
+    var ini = document.getElementById("ini");
+    return signer === w && ini && ini.value.trim() ? ini.value.trim() : initialsOf(label(w));
+  }
+
+  function stamp(slotName, w) {
+    var ini = initialsFor(w);
     stamped[slotName] = true;
     var slot = document.querySelector('[data-slot="' + slotName + '"]');
-    if (slot) slot.innerHTML = '<span class="signed-init">' + esc(ini) + '</span> <button type="button" class="tap" id="backdown" style="animation:none">Done. Back to signing ↓</button>';
+    var signing = signer === w && document.getElementById("submit");
+    if (slot) slot.innerHTML = '<span class="signed-init">' + esc(ini) + "</span>" +
+      (signing ? ' <button type="button" class="tap" id="backdown" style="animation:none">Done. Back to signing ↓</button>' : "");
     var bd = document.getElementById("backdown"); if (bd) bd.onclick = function () { bd.remove(); document.getElementById("panel").scrollIntoView({ behavior: "smooth", block: "start" }); };
     check();
   }
 
   function refreshStamps() {
     var ini = document.getElementById("ini").value.trim();
-    Object.keys(stamped).forEach(function (s) {
-      var slot = document.querySelector('[data-slot="' + s + '"] .signed-init'); if (slot) slot.textContent = ini;
-    });
+    var mine = document.querySelector('[data-slot="init-pkg-' + signer + '"] .signed-init'); if (mine && ini) mine.textContent = ini;
     var chosen = document.querySelector('input[name="opt"]:checked');
     if (chosen) showOptout(document.getElementById("doc"), chosen.value, (document.getElementById("optdetail") || {}).value || "", ini);
   }
 
   function cancelStamps() {
-    var slot = document.querySelector('[data-slot="init-pkg-' + signer + '"]'); if (slot) slot.innerHTML = "______";
     if (!state.optout) showOptout(document.getElementById("doc"), "", "", "");
   }
 
@@ -311,8 +319,9 @@
   }
 
   function check() {
-    var list = needs(), todo = document.getElementById("todo"), btn = document.getElementById("submit");
-    if (!todo || !btn) return;
+    var todo = document.getElementById("todo"), btn = document.getElementById("submit");
+    if (!todo || !btn || !document.getElementById("consent")) return;
+    var list = needs();
     todo.innerHTML = list.map(function (n) { return '<li class="' + (n[0] ? "ok" : "") + '">' + (n[0] ? "✓ " : "") + esc(n[1]) + "</li>"; }).join("");
     btn.disabled = !list.every(function (n) { return n[0]; });
     document.querySelectorAll(".tap.need").forEach(function (t) { if (stamped[t.getAttribute("data-stamp")]) t.classList.remove("need"); });
