@@ -697,8 +697,8 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     /* Section numbering: only included sections get numbers, so cross-references follow. */
     const defs = [
       ["services", true], ["retainer", true], ["payments", true], ["balance", true], ["cancel", true],
-      ["illness", true], ["force", true], ["liability", true], ["equipment", true], ["overtime", true],
-      ["meals", k.hours >= 6], ["venue", true], ["travel", true], ["second", k.hasTwo], ["client", true],
+      ["illness", true], ["force", true], ["liability", true], ["equipment", true],
+      ["venue", true], ["client", true],
       ["copyright", true], ["portfolio", true], ["social", true], ["delivery", true], ["raw", true],
       ["editing", true], ["analog", k.hasAnalog], ["contractor", true], ["law", true], ["entire", true],
       ["sever", true], ["esign", true]
@@ -794,7 +794,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     html += sec("payments", "Payment Schedule", [
       `The Client will pay the Total Contract Price in three payments: (a) the Retainer, thirty percent (30%), due at signing; (b) Payment 2, thirty-five percent (35%), due ninety (90) days before the wedding; and (c) the Final Balance, the remaining thirty-five percent (35%) plus any add-ons ordered after signing, due twenty-one (21) days before the wedding. If the Agreement is signed less than 90 days before the wedding, the Retainer and Payment 2 are both due at signing. If it is signed less than 21 days before the wedding, the full Total Contract Price is due at signing. The amounts and dates for this booking are listed in Section C.`,
       `${methodsSentence(s)} The Studio absorbs all card processing fees, and the Client is never charged a surcharge. The Studio will send a receipt for every payment.`,
-      `Any add-on or extra coverage requested after signing will be added to the Final Balance by a written amendment or an updated invoice. Overtime arranged on the wedding day is invoiced after the wedding and is due within 7 days of the invoice.`
+      `Any add-on or extra coverage requested after signing will be added to the Final Balance by a written amendment or an updated invoice.`
     ]);
 
     html += sec("balance", "Balance Due Before Coverage", [
@@ -830,43 +830,11 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
       `If the loss is partial, the Studio will deliver all surviving work and refund a pro-rated portion of the fee that reasonably reflects the lost coverage. If the loss is total, the Studio's liability is limited to a refund of all amounts paid.`
     ]);
 
-    html += sec("overtime", "Overtime and Additional Coverage", [
-      `Coverage begins and ends at the times stated in Section A. If the Client asks for coverage beyond the contracted hours and the Studio agrees, overtime is billed at $350 per hour, per photographer or videographer (the "Additional Coverage Hour" rate). Overtime is billed in 30-minute increments at a prorated rate. If the schedule runs late through no fault of the Studio, coverage still ends at the contracted end time unless overtime is approved.`
-    ]);
 
-    html += sec("meals", "Meals for Vendors", [
-      `For coverage of 6 hours or more, the Client will provide a hot meal and non-alcoholic drink for each member of the Studio team. The meal may be the guest meal or a comparable vendor meal. It should be served when the guests are served, so the team can be back in place before toasts and first dances. Mealtime counts as coverage time.`
-    ]);
 
     html += sec("venue", "Venue Rules and Restrictions", [
       `The Client is responsible for getting any permits, venue permissions, or location fees the coverage requires, and for telling the Studio about all venue or officiant restrictions (for example: no flash, no movement during the ceremony, restricted areas, drone rules, or vendor curfews) at least 14 days before the wedding.`,
       `The Studio will follow all venue and officiant rules. The Studio is not responsible for coverage that is limited or missed because of those rules.`
-    ]);
-
-    let travel1, travel2;
-    if (s.region === "I") {
-      travel1 = `The price in Section B includes travel to the Coastal Carolina &amp; Virginia region.`;
-      travel2 = `That price includes all of the Studio's travel costs: mileage, tolls, ferries, parking, and any overnight lodging the Studio needs. The Studio books its own lodging. The Client will not be billed separately for travel.`;
-    } else if (s.region === "II" || s.region === "III") {
-      travel1 = `The price in Section B includes travel to the ${s.region === "II" ? "Triangle &amp; Wilmington" : "Destination"} region (${s.region === "II" ? "$250–$400" : "$500–$700"} built into the regional price).`;
-      travel2 = `That price includes all of the Studio's travel costs: mileage, tolls, ferries, parking, and any overnight lodging the Studio needs. The Studio books its own lodging. The Client will not be billed separately for travel.`;
-    } else if (s.region === "custom") {
-      travel1 = `This wedding is outside the Studio's listed regions, so travel is quoted for this booking and stated in Section C${s.travel ? ` (${money(k.travel)})` : ""}.`;
-      travel2 = `The travel quote covers all of the Studio's travel costs: mileage, tolls, ferries, parking, and any overnight lodging the Studio needs. The Studio books its own lodging. The Client will not be billed separately for travel.`;
-    } else {
-      travel1 = `This wedding is more than six hours from the Studio, so it receives a custom travel quote, stated in Section C${s.travel ? ` (${money(k.travel)})` : ""}.`;
-      travel2 = `The custom travel quote includes airfare, lodging, ground transportation, and similar costs. The Client will not be billed separately for travel.`;
-    }
-    html += sec("travel", "Travel and Lodging", [travel1, travel2]);
-
-    let secondText;
-    if (c.id === "two_photo") secondText = "The Two-Shooter Photo collection includes two photographers for eight hours.";
-    else if (c.id === "two_film") secondText = "The Two-Shooter Film collection includes two videographers for eight hours.";
-    else if (c.id === "pv") secondText = "The Photo + Video collection includes two shooters, one for photo and one for video.";
-    else if (s.addons.second.on) secondText = "The Second Photographer add-on upgrades Signature Photo to two photographers for the full eight hours.";
-    else secondText = "This booking includes more than one photographer or videographer, as described in Section B.";
-    html += sec("second", "Second Shooter", [
-      `${secondText} The Studio chooses, trains, and directs any second shooter or assistant, who works under the Studio's direction and editing standards. All of their work is covered by Section ${S("copyright")}.`
     ]);
 
     html += sec("client", "Client Responsibilities: Shot List and Timeline", [
@@ -874,9 +842,9 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
       `The Client will choose a family member or friend to help gather people for group photos. The Client will also allow enough time in the schedule for portraits.`
     ]);
 
-    html += sec("copyright", "Copyright and License", [
-      `The Studio owns the copyright in all photographs, video footage, and films it creates, including those made by its second shooters and assistants (the "Work"). Nothing in this Agreement transfers copyright to the Client.`,
-      `After full payment, the Studio grants the Client a non-exclusive, non-transferable, perpetual license to use the Work for personal, non-commercial purposes. This includes sharing online with credit to Aikhoje Studios where practical, and making prints under the included print release. The Client may not sell or license the Work, enter it in contests, or give it to third parties (including vendors or publications) for commercial use without the Studio's written permission. The Client may not alter the Work beyond cropping for personal display, and may not apply filters that change the edit.`
+    html += sec("copyright", "Shared Copyright", [
+      `The photographs, video footage, and films created under this Agreement, including any made by the Studio's assistants or second shooters (the "Work"), are owned jointly by the Studio and the Client once the Total Contract Price is paid in full.`,
+      `Each party may use, print, copy, edit, share, publish, and license the Work for any purpose, personal or commercial, without asking the other's permission and without owing the other any payment or share of proceeds. The Client does not need to credit Aikhoje Studios. The Studio's use of the Work is subject to the Client's choice in Section ${S("portfolio")}.`
     ]);
 
     html += sec("portfolio", "Portfolio and Marketing Use", [
@@ -885,7 +853,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     ]);
 
     html += sec("social", "Social Media and Guest Photography", [
-      `The Client is responsible for asking guests to stay out of the aisle and the Studio's working area. An "unplugged ceremony" announcement is strongly encouraged. The Studio is not responsible for shots that are missed or blocked by guests with phones, cameras, or tablets, or by other vendors.`,
+      `The Client is responsible for asking guests to stay out of the aisle and the Studio's working area. The Studio is not responsible for shots that are missed or blocked by guests with phones, cameras, or tablets, or by other vendors.`,
       `Other photographers or videographers hired by the Client or guests may not interfere with the Studio's coverage. The Client will let the Studio know in advance about any other hired photographer or videographer.`,
       `Before full delivery, the Studio may post a small number of preview images on social media unless the Client has opted out under Section ${S("portfolio")}.2.`
     ]);
@@ -900,7 +868,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     ]);
 
     html += sec("editing", "Editing Style and Artistic Discretion", [
-      `The Client has reviewed the Studio's portfolio and is hiring the Studio for its editorial, documentary, and artistic style. The Studio has full creative discretion over posing, composition, image selection, editing, color grading, music licensing, and film structure. Dissatisfaction with artistic style or judgment is not grounds for a refund.`,
+      `The Client has reviewed the Studio's portfolio and is hiring the Studio for its editorial, documentary, and artistic style. The Client is always welcome to suggest poses, shots, locations, inspiration, and other direction, and the Studio will gladly work those ideas into the day where it can. The Studio guides posing and makes the final creative calls on composition, image selection, editing, color grading, music, and film structure. Because style is a matter of taste, a difference in artistic preference is not grounds for a refund.`,
       `Standard editing includes color and exposure correction and light retouching. Extensive retouching (for example, body reshaping or object removal) is not included and may be quoted separately.${k.hasFilmDeliv || s.addons.super8.on ? " For each film, the Client may make one round of minor revision requests (for example, a song swap from the Studio's licensed library or removing a specific clip) within 14 days of delivery." : ""}`
     ]);
 
