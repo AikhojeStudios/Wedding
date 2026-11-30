@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Review &amp; sign · Aikhoje Studios</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-full-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/studio/contract/doc.css">
+<style>
+:root {
+  --forest: #1e291b; --forest-deep: #151d13; --moss: #2c3a29; --ivory: #efe9dc; --lichen: #b5b3a3;
+  --sand: #c8a77a; --sea-glass: #a9bfb3; --line: rgba(239, 233, 220, .16); --ink: #151615; --error: #e39a86;
+  --display: "Newsreader", Georgia, serif; --sans: "Instrument Sans", system-ui, sans-serif; --wordmark: "Libre Caslon Display", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--forest-deep); color: var(--ivory); font-family: var(--sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--sea-glass); }
+:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); background: var(--forest); position: sticky; top: 0; z-index: 20; }
+.wordmark { font-family: var(--wordmark); letter-spacing: .18em; font-size: 1rem; color: var(--ivory); text-decoration: none; }
+.secure { font-size: .75rem; color: var(--lichen); letter-spacing: .06em; }
+main { max-width: 9in; margin: 0 auto; padding: 2rem 1rem 12rem; }
+.intro { text-align: center; margin: 0 auto 2rem; max-width: 36rem; }
+.intro .label { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--lichen); margin: 0 0 .6rem; }
+.intro h1 { font-family: var(--display); font-weight: 300; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 .8rem; }
+.intro h1 em { color: var(--sand); }
+.intro p { color: rgba(239, 233, 220, .78); margin: 0; }
+.status { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.status li { border: 1px solid var(--line); padding: .35rem .7rem; font-size: .8rem; color: var(--lichen); }
+.status li.done { border-color: var(--sea-glass); color: var(--sea-glass); }
+.status li.done::before { content: "✓ "; }
+.sheet { background: #fbf9f4; color: var(--ink); max-width: 8.5in; margin: 0 auto; padding: .8in .85in; box-shadow: 0 2px 4px rgba(10,14,9,.35), 0 24px 60px rgba(10,14,9,.45); font-size: 10.5pt; line-height: 1.5; }
+/* Spots to initial, inside the document */
+.c .tap { font: 500 .8rem var(--sans); letter-spacing: .04em; background: #f3e6cf; color: #5a4120; border: 1px dashed #b88c4e; padding: .1rem .45rem; cursor: pointer; border-radius: 2px; }
+.c .tap.need { animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { background: #f8d9a8; } }
+@media (prefers-reduced-motion: reduce) { .c .tap.need { animation: none; } }
+.c [data-opt].chosen { background: #f1ede3; outline: 1px solid #cfcabd; }
+.c [data-opt] { padding: .1rem .3rem; }
+/* Signing panel */
+.panel { max-width: 8.5in; margin: 2rem auto 0; background: var(--forest); border: 1px solid var(--line); padding: 1.5rem clamp(1rem, 4vw, 2rem); }
+.panel h2 { font-family: var(--display); font-weight: 300; font-size: 1.7rem; margin: 0 0 .4rem; }
+.panel h3 { font: 500 .75rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--sand); margin: 1.5rem 0 .6rem; }
+.panel p { color: rgba(239, 233, 220, .82); margin: .3rem 0; }
+.who { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+button, .btn { font: 500 .85rem var(--sans); letter-spacing: .06em; text-transform: uppercase; border-radius: 2px; padding: .85rem 1.3rem; cursor: pointer; border: 1px solid var(--sand); background: transparent; color: var(--sand); text-decoration: none; display: inline-block; }
+button.primary, .btn.primary { background: var(--sand); color: var(--forest); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+label { display: block; font-size: .8rem; color: var(--lichen); margin: .8rem 0 .3rem; }
+input[type=text] { width: 100%; font: 400 1rem var(--sans); padding: .7rem .8rem; background: var(--forest-deep); color: var(--ivory); border: 1px solid var(--line); border-radius: 2px; }
+.row { display: grid; grid-template-columns: 3fr 1fr; gap: .8rem; }
+.check { display: flex; gap: .7rem; align-items: flex-start; margin: .7rem 0; font-size: .92rem; color: var(--ivory); }
+.check input { margin-top: .25rem; accent-color: var(--sand); width: 1.1rem; height: 1.1rem; flex: none; }
+.disclosure { font-size: .82rem; color: var(--lichen); background: var(--forest-deep); border: 1px solid var(--line); padding: .8rem 1rem; max-height: 12rem; overflow: auto; }
+.disclosure p { color: var(--lichen); margin: .4rem 0; }
+.opts label.opt { display: flex; gap: .6rem; align-items: flex-start; font-size: .92rem; color: var(--ivory); margin: .5rem 0; cursor: pointer; }
+.opts input[type=radio] { accent-color: var(--sand); margin-top: .3rem; }
+.sigtabs { display: flex; gap: 0; margin-bottom: .6rem; }
+.sigtabs button { padding: .5rem 1rem; font-size: .75rem; }
+.sigtabs button[aria-pressed="true"] { background: var(--sand); color: var(--forest); }
+.pad { background: #fbf9f4; border-radius: 2px; position: relative; touch-action: none; }
+.pad canvas { display: block; width: 100%; height: 160px; cursor: crosshair; }
+.pad .hint { position: absolute; left: 1rem; bottom: .6rem; color: #9a958a; font-size: .8rem; pointer-events: none; }
+.pad .line { position: absolute; left: 1rem; right: 1rem; bottom: 2.2rem; border-bottom: 1px solid #cfcabd; pointer-events: none; }
+.err { color: var(--error); font-size: .9rem; min-height: 1.2em; margin: .8rem 0 0; }
+.todo { font-size: .88rem; color: var(--lichen); margin: .8rem 0 0; padding-left: 1.2rem; }
+.todo li.ok { color: var(--sea-glass); }
+.done-box { text-align: center; }
+.done-box .paylinks { font-size: 1rem; line-height: 2; }
+.done-box .paylinks a { color: var(--sand); }
+.msg { max-width: 34rem; margin: 18vh auto; text-align: center; padding: 0 1rem; }
+.msg h1 { font-family: var(--display); font-weight: 300; font-size: 2rem; }
+.sr { position: absolute; left: -9999px; }
+@media (max-width: 700px) {
+  .sheet { padding: 1.2rem 1rem; font-size: 10pt; }
+  .row { grid-template-columns: 1fr; }
+}
+@page { size: letter; margin: .7in .75in .75in; }
+@media print {
+  body { background: #fff; color: #000; }
+  .top, .intro, .panel, .noprint { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .sheet { box-shadow: none; padding: 0; max-width: none; background: #fff; }
+  .c .tap { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="wordmark" href="/">AIKHOJE STUDIOS</a>
+  <span class="secure">🔒 Private signing link</span>
+</header>
+<main id="app">
+  <div class="msg" id="loading"><h1>Loading your contract…</h1></div>
+</main>
+<script src="/sign/sign.js" defer></script>
+</body>
+</html>

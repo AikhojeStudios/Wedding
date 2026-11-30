@@ -7,6 +7,7 @@
 <title>Contract Builder · Aikhoje Studios</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../fonts/newsreader-full-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/studio/contract/doc.css">
 <style>
 @font-face {
   font-family: "Libre Caslon Display";
@@ -83,38 +84,6 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
 .flag { background: var(--warn-bg); color: var(--warn-ink); border-radius: 6px; padding: .5rem .6rem; font-size: .8rem; margin-top: .5rem; }
 .flag:empty { display: none; }
 
-/* ── Contract (screen) ── */
-.sheet { background: var(--paper); color: var(--ink); font-family: var(--display); max-width: 8.5in; margin: 0 auto; padding: .8in .85in; box-shadow: 0 2px 4px rgba(10, 14, 9, .35), 0 24px 60px rgba(10, 14, 9, .45); font-size: 10.5pt; line-height: 1.5; }
-.c h1 { font-family: var(--wordmark); font-weight: 400; text-align: center; color: var(--brown); font-size: 24pt; letter-spacing: .14em; margin: 0; }
-.c .tag { text-align: center; font-style: italic; font-size: 13pt; margin: .1rem 0 .2rem; }
-.c .contact { text-align: center; color: var(--muted); font-family: var(--body); font-size: 8.5pt; letter-spacing: .02em; margin: 0 0 1.1rem; }
-.c h2 { font-family: var(--display); font-weight: 500; color: var(--brown); font-size: 12pt; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--rule); padding-bottom: .15rem; margin: 1.35rem 0 .55rem; break-after: avoid; page-break-after: avoid; }
-.c h3 { font-size: 10.5pt; color: var(--brown); margin: 1rem 0 .35rem; break-after: avoid; }
-.c .center { text-align: center; }
-.c p { margin: .35rem 0; }
-.c table { width: 100%; border-collapse: collapse; margin: .4rem 0 .6rem; font-family: var(--body); font-size: 9pt; font-variant-numeric: tabular-nums; }
-.c th { background: var(--brown); color: var(--ivory); text-align: left; font-weight: 500; letter-spacing: .04em; padding: .3rem .45rem; }
-.c td { border: 1px solid #b9b5a8; padding: .3rem .45rem; vertical-align: top; }
-.c tr { break-inside: avoid; page-break-inside: avoid; }
-.c td.num, .c th.num { text-align: right; white-space: nowrap; }
-.c tr.strong td { font-weight: 500; background: var(--paper-tint); }
-.c .clause { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 .2rem; margin: .4rem 0; }
-.c .clause > b { font-weight: 700; }
-.c .clause ul { margin: .3rem 0 .2rem; padding-left: 1.2rem; }
-.c .clause li { margin: .15rem 0; }
-.c .note { font-style: italic; color: var(--muted); font-size: 9pt; }
-.c .blank { display: inline-block; min-width: 9rem; border-bottom: 1px solid var(--ink); }
-.c .paylinks { font-size: 8.5pt; line-height: 1.6; }
-.c .paylinks a { color: var(--brown); }
-.c .optout div { margin: .25rem 0 .25rem 1rem; }
-.c .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; break-inside: avoid; page-break-inside: avoid; }
-.c .sig h4 { color: var(--brown); font-size: 10pt; margin: 0 0 .8rem; text-transform: uppercase; letter-spacing: .04em; }
-.c .sig p { margin: 0 0 1.1rem; }
-.c .initials { margin-top: .3rem; font-weight: 700; }
-.c .parties td { width: 50%; }
-.c .page-break { break-before: page; page-break-before: always; }
-.c a { color: inherit; }
-
 /* ── Doc switcher, payments received, bookings ── */
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--sand); border-radius: 2px; overflow: hidden; margin-bottom: .9rem; }
 .tabs button { border: 0; border-radius: 0; background: transparent; color: var(--sand); padding: .55rem .4rem; }
@@ -127,29 +96,13 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
 .btnrow { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
 .btnrow button { padding: .4rem .7rem; font-size: .82rem; }
 .ok { color: var(--sea-glass); font-size: .8rem; margin-top: .4rem; min-height: 1em; }
-
-/* ── Invoice & receipt ── */
-.c.inv-mode, .c.rct-mode { page: billing; }
-.c .bill-head { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; border-bottom: 2px solid var(--brown); padding-bottom: .8rem; margin-bottom: 1rem; }
-.c .bill-head .brandmark { font-family: var(--wordmark); font-size: 20pt; letter-spacing: .14em; color: var(--brown); line-height: 1.1; }
-.c .bill-head .tagline { font-style: italic; color: var(--muted); font-size: 9.5pt; }
-.c .bill-head .doctype { text-align: right; }
-.c .bill-head .doctype b { display: block; font-family: var(--display); font-weight: 400; font-size: 18pt; letter-spacing: .12em; color: var(--ink); }
-.c .bill-head .doctype span { display: block; font-family: var(--mono); font-size: 8pt; color: var(--muted); font-variant-numeric: tabular-nums; }
-.c .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; font-size: 9.5pt; }
-.c .meta h5 { margin: 0 0 .2rem; font-family: var(--body); font-weight: 500; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--brown-soft); }
-.c .meta p { margin: 0; line-height: 1.45; }
-.c .bigamt { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; background: var(--paper-tint); border: 1px solid var(--rule); border-radius: 2px; padding: .7rem .9rem; margin: .8rem 0; font-variant-numeric: tabular-nums; break-inside: avoid; }
-.c .bigamt span { font-size: 10pt; color: var(--muted); }
-.c .bigamt b { font-family: var(--display); font-weight: 400; font-size: 20pt; color: var(--brown); }
-.c .stamp { display: inline-block; font-family: var(--body); border: 2px solid var(--brown-soft); color: var(--brown-soft); font-weight: 700; letter-spacing: .2em; padding: .15rem .6rem; border-radius: 4px; transform: rotate(-4deg); font-size: 11pt; }
-.c .paybox { border: 1px solid var(--rule); border-radius: 2px; padding: .6rem .8rem; margin: .8rem 0; break-inside: avoid; }
-.c .paybox h5 { margin: 0 0 .35rem; font-family: var(--body); font-weight: 500; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--brown-soft); }
-.c .paybox ul { margin: .2rem 0; padding-left: 1.1rem; }
-.c .thanks { margin-top: 1.4rem; font-family: var(--display); font-size: 13pt; color: var(--brown); }
-.c .fine { font-size: 8.5pt; color: var(--muted); margin-top: 1rem; }
-.c .muted { color: var(--muted); }
-.c .placeholder { border: 1px dashed var(--rule); border-radius: 8px; padding: 2rem; text-align: center; color: var(--muted); }
+.creq { border-top: 1px dashed var(--line); padding: .55rem 0; font-size: .85rem; }
+.creq:first-child { border-top: 0; padding-top: 0; }
+.creq b { font-weight: 500; }
+.creq .st { display: inline-block; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sand); margin-left: .3rem; }
+.creq .btnrow { margin-top: .35rem; }
+.creq .btnrow a { font-size: .78rem; color: var(--sea-glass); align-self: center; }
+.linkbox { font-family: var(--mono); font-size: .72rem; word-break: break-all; background: var(--field); border: 1px solid var(--line); padding: .45rem .55rem; margin: .4rem 0; }
 
 @media (max-width: 900px) {
   .app { grid-template-columns: 1fr; }
@@ -212,6 +165,15 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     </div>
     <p class="hint" id="print-hint" style="margin:-.4rem 0 1rem">Save as PDF opens your browser's print window. Choose "Save as PDF", then upload the file to DocuSeal and add the signature and initial fields.</p>
 
+    <fieldset id="sign-wrap" hidden>
+      <legend>Send for signing</legend>
+      <p class="hint" style="margin-top:0" id="sign-to"></p>
+      <label class="check"><input type="checkbox" id="sign-email" checked> Email the signing link to the couple now</label>
+      <div class="btnrow"><button type="button" class="primary" id="btn-send">Create signing link</button></div>
+      <div id="sign-result"></div>
+      <p class="ok" id="sign-msg" role="status"></p>
+    </fieldset>
+
     <div class="sum" id="sum" aria-live="polite"></div>
 
     <fieldset>
@@ -224,8 +186,15 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
         <button type="button" id="btn-import">Load backup</button>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
       </div>
-      <p class="hint">Bookings are saved in this browser only. Download a backup now and then, and load it on another computer or phone.</p>
+      <p class="hint" id="bookings-hint">Bookings are saved in this browser only. Download a backup now and then, and load it on another computer or phone.</p>
       <p class="ok" id="save-msg" role="status"></p>
+    </fieldset>
+
+    <fieldset id="contracts-wrap" hidden>
+      <legend>Signing requests</legend>
+      <div id="contracts-list"><p class="hint" style="margin:0">Loading…</p></div>
+      <div class="btnrow"><button type="button" id="btn-refresh">Refresh</button></div>
+      <p class="ok" id="contracts-msg" role="status"></p>
     </fieldset>
 
     <form id="f" autocomplete="off">
@@ -321,6 +290,11 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
       <details>
         <summary>Studio settings (saved on this device)</summary>
         <label class="check"><input type="checkbox" id="llc"> The LLC is registered (sign as Aikhoje Studios LLC)</label>
+        <label for="signvia">How contracts are signed</label>
+        <select id="signvia"><option value="site">Online, on aikhojestudios.com (built-in signer)</option><option value="docuseal">DocuSeal (upload the PDF)</option></select>
+        <label for="studiokey">Studio key</label><input id="studiokey" type="password" autocomplete="off" placeholder="Paste your studio key">
+        <div class="btnrow"><button type="button" id="btn-key">Connect</button></div>
+        <p class="hint" id="key-msg">The studio key connects this device to your contracts and bookings in Google. Keep it private.</p>
         <label for="stripe">Stripe payment link (card / bank)</label><input id="stripe" type="url" placeholder="https://buy.stripe.com/...">
         <label for="paypal">PayPal.me handle</label><input id="paypal" type="text" placeholder="aikhojestudios">
         <label for="venmo">Venmo Business handle</label><input id="venmo" type="text" placeholder="AikhojeStudios">
@@ -414,6 +388,8 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
   ];
   const METHODS = ["Stripe (card)", "Stripe (bank transfer)", "PayPal", "Venmo", "Zelle", "Check", "Cash", "Other"];
   let docType = "contract";
+  const CONTRACTS_URL = "https://script.google.com/macros/s/CONTRACTS_SERVICE_ID/exec";
+  let signVia = (function () { try { return localStorage.getItem("acb_signvia") || "site"; } catch (e) { return "site"; } })();
 
   const recvBox = $("received");
   PAYKEYS.forEach((p) => {
@@ -776,7 +752,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     }
     if (s.bnotes) html += `<p><b>Notes:</b> ${esc(s.bnotes)}</p>`;
     html += `<p class="note">All collections include full editing and color grading. Traditional ceremonies, welcome events, and multi-day weddings are quoted as one custom collection and described in an attached schedule.</p>`;
-    html += `<p class="initials">Client initials (package and price): ______ / ______</p>`;
+    html += `<p class="initials">Client initials (package and price): <span data-slot="init-pkg-c1">______</span> / <span data-slot="init-pkg-c2">______</span></p>`;
 
     // C. Fees & payment summary
     html += `<h2>C. Fees &amp; Payment Summary</h2><table><tr><th>Item</th><th class="num" style="width:22%">Amount</th></tr>
@@ -905,7 +881,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
 
     html += sec("portfolio", "Portfolio and Marketing Use", [
       `The Client grants the Studio the right to use the Work and the Client's names and likenesses in the Studio's portfolio, website, social media, advertising, publications, workshops, and competitions, and to submit the Work for publication.`,
-      `<b>Opt-out.</b> The Client may opt out of portfolio and marketing use by initialing one option below. Opting out does not change the price.<div class="optout"><div>☐ No restrictions &nbsp;&nbsp; Initials: ______</div><div>☐ Private: no public use of any images or film &nbsp;&nbsp; Initials: ______</div><div>☐ Limited: no images of children / no names or location tags / other: ____________________ &nbsp;&nbsp; Initials: ______</div></div>`
+      `<b>Opt-out.</b> The Client may opt out of portfolio and marketing use by initialing one option below. Opting out does not change the price.<div class="optout" data-slot="optout"><div data-opt="none"><span data-slot="optbox">☐</span> No restrictions &nbsp;&nbsp; Initials: <span data-slot="optinit">______</span></div><div data-opt="private"><span data-slot="optbox">☐</span> Private: no public use of any images or film &nbsp;&nbsp; Initials: <span data-slot="optinit">______</span></div><div data-opt="limited"><span data-slot="optbox">☐</span> Limited: no images of children / no names or location tags / other: <span data-slot="optdetail">____________________</span> &nbsp;&nbsp; Initials: <span data-slot="optinit">______</span></div></div>`
     ]);
 
     html += sec("social", "Social Media and Guest Photography", [
@@ -952,19 +928,19 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     ]);
 
     html += sec("esign", "Electronic Signatures and Counterparts", [
-      `The parties agree to sign this Agreement electronically through DocuSeal. Electronic signatures are as valid and binding as handwritten signatures under the North Carolina Uniform Electronic Transactions Act and the federal E-SIGN Act. This Agreement may be signed in counterparts, and electronic or PDF copies have the same effect as originals.`
+      `The parties agree to sign this Agreement electronically${signVia === "docuseal" ? " through DocuSeal" : " through the Studio's secure online signing page at aikhojestudios.com"}. Electronic signatures are as valid and binding as handwritten signatures under the North Carolina Uniform Electronic Transactions Act and the federal E-SIGN Act. This Agreement may be signed in counterparts, and electronic or PDF copies have the same effect as originals.`
     ]);
 
     html += `<p style="margin-top:1rem"><b>By signing below, the parties confirm they have read, understood, and agree to every term of this Agreement.</b></p>`;
     html += `<div class="sig"><div><h4>Studio — ${esc(s.llc ? "Aikhoje Studios LLC" : "Aikhoje Studios")}</h4>
-        <p>Signature: <span class="blank" style="min-width:12rem">&nbsp;</span></p>
+        <p>Signature: <span class="blank" data-slot="sig-studio" style="min-width:12rem">&nbsp;</span></p>
         <p>Name: Aigbokhai Aikhoje</p><p>Title: ${s.llc ? "Owner / Member" : "Owner (sole proprietor, d/b/a Aikhoje Studios)"}</p>
-        <p>Date: <span class="blank" style="min-width:12rem">&nbsp;</span></p></div>
+        <p>Date: <span class="blank" data-slot="date-studio" style="min-width:12rem">&nbsp;</span></p></div>
       <div><h4>Client(s)</h4>
-        <p>Client 1 signature: <span class="blank" style="min-width:10rem">&nbsp;</span></p>
-        <p>Printed name: ${blank(s.c1, "10rem")}</p><p>Date: <span class="blank" style="min-width:10rem">&nbsp;</span></p>
-        <p>Client 2 signature: <span class="blank" style="min-width:10rem">&nbsp;</span></p>
-        <p>Printed name: ${blank(s.c2, "10rem")}</p><p>Date: <span class="blank" style="min-width:10rem">&nbsp;</span></p></div></div>`;
+        <p>Client 1 signature: <span class="blank" data-slot="sig-c1" style="min-width:10rem">&nbsp;</span></p>
+        <p>Printed name: <span data-slot="name-c1">${blank(s.c1, "10rem")}</span></p><p>Date: <span class="blank" data-slot="date-c1" style="min-width:10rem">&nbsp;</span></p>
+        ${s.c2 ? `<p>Client 2 signature: <span class="blank" data-slot="sig-c2" style="min-width:10rem">&nbsp;</span></p>
+        <p>Printed name: <span data-slot="name-c2">${blank(s.c2, "10rem")}</span></p><p>Date: <span class="blank" data-slot="date-c2" style="min-width:10rem">&nbsp;</span></p>` : ""}</div></div>`;
 
     syncPayKeys(k);
     s.payKey = $("payKey").value;
@@ -1048,14 +1024,16 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
   /* ───────── Document tabs ───────── */
   const HINTS = {
     contract: "Save as PDF opens your browser's print window. Choose \"Save as PDF\", then upload the file to DocuSeal and add the signature and initial fields.",
+    contractSite: "Fill in the booking, then use Send for signing below. The couple signs online and you countersign from the link you're emailed. Save as PDF still gives you a paper copy.",
     invoice: "Pick the payment, then Save as PDF and email it to the couple. The payment links in the PDF are clickable.",
     receipt: "Tick the payment as received on the left (date, method, reference), then Save as PDF and email it to the couple."
   };
   function setDoc(t, quiet) {
-    docType = HINTS[t] ? t : "contract";
+    docType = ["contract", "invoice", "receipt"].includes(t) ? t : "contract";
     document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.doc === docType)));
     $("paysel-wrap").hidden = docType === "contract";
-    $("print-hint").textContent = HINTS[docType];
+    $("print-hint").textContent = docType === "contract" && signVia === "site" ? HINTS.contractSite : HINTS[docType];
+    $("sign-wrap").hidden = !(docType === "contract" && signVia === "site");
     if (docType !== "contract" && !$("docDate").value) $("docDate").value = today();
     if (!quiet) render();
   }
@@ -1098,7 +1076,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     const id = $("bookings").value;
     if (!id) { say("Open a saved booking first."); return; }
     if (pendingDelete !== id) { pendingDelete = id; $("btn-del").textContent = "Tap again to delete"; say(`Delete “${id}”? Tap Delete again to confirm.`); return; }
-    const b = getBookings(); delete b[id]; putBookings(b);
+    const b = getBookings(); delete b[id]; putBookings(b); cloudDelete(id);
     pendingDelete = null; $("btn-del").textContent = "Delete";
     refreshBookings(""); say(`Deleted “${id}”. The form still shows it until you start a new booking.`);
   });
@@ -1131,6 +1109,139 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
     r.readAsText(f);
   });
 
+  /* ───────── Google connection: contracts service + synced bookings ───────── */
+  function studioKey() { return store.get("acb_key") || ""; }
+  function api(body) {
+    const ctl = "AbortController" in window ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctl) ctl.abort(); }, 60000);
+    return fetch(CONTRACTS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(Object.assign({ key: studioKey() }, body)), signal: ctl ? ctl.signal : undefined })
+      .then((r) => r.json()).finally(() => clearTimeout(timer));
+  }
+  function cloudOn() { return !!studioKey(); }
+  function updateCloudUi() {
+    $("contracts-wrap").hidden = !cloudOn();
+    $("bookings-hint").textContent = cloudOn()
+      ? "Bookings sync to your Google account, so they're on every device you've connected. Download a backup now and then too."
+      : "Bookings are saved in this browser only. Add your studio key in Studio settings to sync them to your Google account.";
+  }
+
+  $("signvia").value = signVia;
+  $("signvia").addEventListener("change", () => {
+    signVia = $("signvia").value; store.set("acb_signvia", signVia); setDoc(docType);
+  });
+  $("studiokey").value = studioKey();
+  $("btn-key").addEventListener("click", () => {
+    const k = $("studiokey").value.trim();
+    if (!k) { store.set("acb_key", ""); $("key-msg").textContent = "Disconnected. This device no longer syncs."; updateCloudUi(); return; }
+    $("key-msg").textContent = "Checking…";
+    store.set("acb_key", k);
+    api({ action: "checkKey" }).then((d) => {
+      if (d.ok) { $("key-msg").textContent = "Connected ✓ Bookings and signing requests now sync to your Google account."; updateCloudUi(); syncBookings(true); loadContracts(); }
+      else { store.set("acb_key", ""); $("key-msg").textContent = d.error || "That key didn't work."; updateCloudUi(); }
+    }).catch(() => { store.set("acb_key", ""); $("key-msg").textContent = "Couldn't reach the contracts service. Try again."; updateCloudUi(); });
+  });
+
+  // Bookings: cloud copy wins; local bookings that aren't in the cloud yet get uploaded.
+  function syncBookings(uploadLocal) {
+    if (!cloudOn()) return Promise.resolve();
+    return api({ action: "listBookings" }).then((d) => {
+      if (!d.ok) { say(d.error || "Couldn't load bookings from Google."); return; }
+      const local = getBookings(), merged = Object.assign({}, local, d.bookings || {});
+      const ups = uploadLocal ? Object.keys(local).filter((id) => !(d.bookings || {})[id]) : [];
+      putBookings(merged); refreshBookings($("bookings").value);
+      return ups.reduce((p, id) => p.then(() => api({ action: "saveBooking", id, state: local[id] })), Promise.resolve())
+        .then(() => { if (ups.length) say(`Uploaded ${ups.length} booking${ups.length === 1 ? "" : "s"} from this device.`); });
+    }).catch(() => say("Couldn't reach Google to sync bookings."));
+  }
+  $("btn-save").addEventListener("click", () => {
+    if (!cloudOn()) return;
+    const s = readState(); SETTINGS.forEach((k) => delete s[k]); delete s.llc; delete s.key;
+    const id = bookingId(s);
+    api({ action: "saveBooking", id, state: s }).then((d) => say(d.ok ? `Saved “${id}” and synced to Google.` : `Saved on this device, but Google sync failed: ${d.error}`))
+      .catch(() => say(`Saved on this device. Google sync failed; it'll retry next time you save.`));
+  });
+  function cloudDelete(id) { if (cloudOn()) api({ action: "deleteBooking", id }).catch(() => {}); }
+
+  // Send for signing
+  function signTargets() {
+    const s = readState();
+    const emails = String(s.emails || "").split(/[,;\s]+/).filter((x) => /@/.test(x));
+    return { s, emails };
+  }
+  function updateSignTo() {
+    const { s, emails } = signTargets();
+    $("sign-to").textContent = emails.length
+      ? `Sends a private signing link to ${emails.join(", ")} for ${[s.c1, s.c2].filter(Boolean).join(" & ") || "the couple"}.`
+      : "Add the couple's email under Couple first.";
+  }
+  $("f").addEventListener("input", updateSignTo);
+  $("btn-send").addEventListener("click", () => {
+    if (!cloudOn()) { $("sign-msg").textContent = "Add your studio key in Studio settings first."; return; }
+    const { s, emails } = signTargets();
+    if (!s.c1) { $("sign-msg").textContent = "Add Client 1's name first."; return; }
+    if (!emails.length) { $("sign-msg").textContent = "Add the couple's email first."; return; }
+    if (docType !== "contract") setDoc("contract");
+    render();
+    const k = compute(s), couple = [s.c1, s.c2].filter(Boolean).join(" & ");
+    const first = k.schedule[0];
+    const btn = $("btn-send"); btn.disabled = true; btn.textContent = "Creating…"; $("sign-msg").textContent = "";
+    api({
+      action: "createContract", sendEmail: $("sign-email").checked,
+      title: "Wedding Services Agreement", html: $("doc").innerHTML,
+      meta: { c1: s.c1, c2: s.c2, couple, emails: emails.join(", "), wdate: s.wdate, total: money(k.total),
+              retainer: money(first.amt), studioName: s.llc ? "Aikhoje Studios LLC" : "Aikhoje Studios",
+              payHtml: payLinks(s, first.amt, first.label, couple) }
+    }).then((d) => {
+      btn.disabled = false; btn.textContent = "Create signing link";
+      if (!d.ok) { $("sign-msg").textContent = d.error || "Couldn't create the signing link."; return; }
+      $("sign-result").innerHTML =
+        `<p class="hint" style="margin-top:.6rem">${d.emailed ? "Emailed to the couple ✓ " : ""}Their signing link:</p><div class="linkbox">${esc(d.clientUrl)}</div>` +
+        `<div class="btnrow"><button type="button" data-copy="${esc(d.clientUrl)}">Copy link</button></div>` +
+        `<p class="hint">You'll get an email when they've signed, with your countersign link.</p>`;
+      wireCopy($("sign-result"));
+      $("btn-save").click();
+      loadContracts();
+    }).catch(() => { btn.disabled = false; btn.textContent = "Create signing link"; $("sign-msg").textContent = "Couldn't reach the contracts service. Try again."; });
+  });
+
+  function wireCopy(root) {
+    root.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => {
+      const t = b.getAttribute("data-copy");
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = "Copied ✓"; })
+        .catch(() => { b.textContent = "Copy failed"; });
+      setTimeout(() => { b.textContent = b.dataset.label || "Copy link"; }, 2500);
+    }));
+  }
+
+  let resendPending = null;
+  function loadContracts() {
+    if (!cloudOn()) return;
+    api({ action: "listContracts" }).then((d) => {
+      if (!d.ok) { $("contracts-list").innerHTML = `<p class="hint" style="margin:0">${esc(d.error)}</p>`; return; }
+      const list = d.contracts || [];
+      if (!list.length) { $("contracts-list").innerHTML = `<p class="hint" style="margin:0">No signing requests yet.</p>`; return; }
+      $("contracts-list").innerHTML = list.slice(0, 12).map((c) => {
+        const wd = c.wdate ? new Date(c.wdate + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "date TBD";
+        const canCounter = c.status === "Signed by client";
+        return `<div class="creq"><b>${esc(c.couple)}</b> · ${esc(wd)}<span class="st">${esc(c.status)}</span>` +
+          `<div class="btnrow"><button type="button" data-copy="${esc(c.clientUrl)}" data-label="Copy client link">Copy client link</button>` +
+          (canCounter ? `<a href="${esc(c.studioUrl)}" target="_blank" rel="noopener">Countersign ↗</a>` : "") +
+          (c.status === "Sent" || c.status === "Partly signed" ? `<button type="button" data-resend="${esc(c.id)}">Re-send email</button>` : "") +
+          (c.pdf ? `<a href="${esc(c.pdf)}" target="_blank" rel="noopener">Signed PDF ↗</a>` : "") + `</div></div>`;
+      }).join("");
+      wireCopy($("contracts-list"));
+      $("contracts-list").querySelectorAll("[data-resend]").forEach((b) => b.addEventListener("click", () => {
+        const id = b.getAttribute("data-resend");
+        if (resendPending !== id) { resendPending = id; b.textContent = "Tap again to send"; return; }
+        resendPending = null; b.disabled = true; b.textContent = "Sending…";
+        api({ action: "resendLink", id }).then((r) => { b.textContent = r.ok ? "Sent ✓" : "Failed"; $("contracts-msg").textContent = r.ok ? "" : (r.error || ""); })
+          .catch(() => { b.textContent = "Failed"; });
+      }));
+    }).catch(() => { $("contracts-list").innerHTML = `<p class="hint" style="margin:0">Couldn't reach the contracts service.</p>`; });
+  }
+  $("btn-refresh").addEventListener("click", loadContracts);
+
   /* ───────── Boot ───────── */
   refreshBookings("");
   $("docDate").value = today();
@@ -1143,6 +1254,8 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
   } else {
     loadSample();
   }
+  setDoc(docType, true); updateSignTo(); updateCloudUi();
+  if (cloudOn()) { syncBookings(false); loadContracts(); }
 })();
 </script>
 </body>

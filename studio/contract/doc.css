@@ -1,0 +1,89 @@
+/* Aikhoje Studios — contract, invoice and receipt documents (Evergreen).
+   Shared by the Contract Builder (/studio/contract/) and the signing page (/sign/). */
+@font-face { font-family: "Libre Caslon Display"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/libre-caslon-display-latin.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/newsreader-full-latin.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 300 400; font-display: swap; src: url("/fonts/newsreader-italic-latin.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("/fonts/instrument-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "DM Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/dm-mono-latin.woff2") format("woff2"); }
+
+/* Paper tokens, scoped to the document so the app around it can use its own. */
+.c {
+  --ink: #151615;
+  --brown: #1e291b;
+  --brown-soft: #4f6b5c;
+  --rule: #cfcabd;
+  --paper: #fbf9f4;
+  --paper-tint: #f1ede3;
+  --muted: #5b605a;
+  --ivory: #efe9dc;
+  --display: "Newsreader", Georgia, serif;
+  --wordmark: "Libre Caslon Display", Georgia, serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+}
+
+/* ── Contract (screen) ── */
+.sheet { background: var(--paper); color: var(--ink); font-family: var(--display); max-width: 8.5in; margin: 0 auto; padding: .8in .85in; box-shadow: 0 2px 4px rgba(10, 14, 9, .35), 0 24px 60px rgba(10, 14, 9, .45); font-size: 10.5pt; line-height: 1.5; }
+.c h1 { font-family: var(--wordmark); font-weight: 400; text-align: center; color: var(--brown); font-size: 24pt; letter-spacing: .14em; margin: 0; }
+.c .tag { text-align: center; font-style: italic; font-size: 13pt; margin: .1rem 0 .2rem; }
+.c .contact { text-align: center; color: var(--muted); font-family: var(--body); font-size: 8.5pt; letter-spacing: .02em; margin: 0 0 1.1rem; }
+.c h2 { font-family: var(--display); font-weight: 500; color: var(--brown); font-size: 12pt; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--rule); padding-bottom: .15rem; margin: 1.35rem 0 .55rem; break-after: avoid; page-break-after: avoid; }
+.c h3 { font-size: 10.5pt; color: var(--brown); margin: 1rem 0 .35rem; break-after: avoid; }
+.c .center { text-align: center; }
+.c p { margin: .35rem 0; }
+.c table { width: 100%; border-collapse: collapse; margin: .4rem 0 .6rem; font-family: var(--body); font-size: 9pt; font-variant-numeric: tabular-nums; }
+.c th { background: var(--brown); color: var(--ivory); text-align: left; font-weight: 500; letter-spacing: .04em; padding: .3rem .45rem; }
+.c td { border: 1px solid #b9b5a8; padding: .3rem .45rem; vertical-align: top; }
+.c tr { break-inside: avoid; page-break-inside: avoid; }
+.c td.num, .c th.num { text-align: right; white-space: nowrap; }
+.c tr.strong td { font-weight: 500; background: var(--paper-tint); }
+.c .clause { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 .2rem; margin: .4rem 0; }
+.c .clause > b { font-weight: 700; }
+.c .clause ul { margin: .3rem 0 .2rem; padding-left: 1.2rem; }
+.c .clause li { margin: .15rem 0; }
+.c .note { font-style: italic; color: var(--muted); font-size: 9pt; }
+.c .blank { display: inline-block; min-width: 9rem; border-bottom: 1px solid var(--ink); }
+.c .paylinks { font-size: 8.5pt; line-height: 1.6; }
+.c .paylinks a { color: var(--brown); }
+.c .optout div { margin: .25rem 0 .25rem 1rem; }
+.c .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; break-inside: avoid; page-break-inside: avoid; }
+.c .sig h4 { color: var(--brown); font-size: 10pt; margin: 0 0 .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.c .sig p { margin: 0 0 1.1rem; }
+.c .initials { margin-top: .3rem; font-weight: 700; }
+.c .parties td { width: 50%; }
+.c .page-break { break-before: page; page-break-before: always; }
+.c a { color: inherit; }
+
+/* ── Invoice & receipt ── */
+.c.inv-mode, .c.rct-mode { page: billing; }
+.c .bill-head { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; border-bottom: 2px solid var(--brown); padding-bottom: .8rem; margin-bottom: 1rem; }
+.c .bill-head .brandmark { font-family: var(--wordmark); font-size: 20pt; letter-spacing: .14em; color: var(--brown); line-height: 1.1; }
+.c .bill-head .tagline { font-style: italic; color: var(--muted); font-size: 9.5pt; }
+.c .bill-head .doctype { text-align: right; }
+.c .bill-head .doctype b { display: block; font-family: var(--display); font-weight: 400; font-size: 18pt; letter-spacing: .12em; color: var(--ink); }
+.c .bill-head .doctype span { display: block; font-family: var(--mono); font-size: 8pt; color: var(--muted); font-variant-numeric: tabular-nums; }
+.c .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; font-size: 9.5pt; }
+.c .meta h5 { margin: 0 0 .2rem; font-family: var(--body); font-weight: 500; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--brown-soft); }
+.c .meta p { margin: 0; line-height: 1.45; }
+.c .bigamt { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; background: var(--paper-tint); border: 1px solid var(--rule); border-radius: 2px; padding: .7rem .9rem; margin: .8rem 0; font-variant-numeric: tabular-nums; break-inside: avoid; }
+.c .bigamt span { font-size: 10pt; color: var(--muted); }
+.c .bigamt b { font-family: var(--display); font-weight: 400; font-size: 20pt; color: var(--brown); }
+.c .stamp { display: inline-block; font-family: var(--body); border: 2px solid var(--brown-soft); color: var(--brown-soft); font-weight: 700; letter-spacing: .2em; padding: .15rem .6rem; border-radius: 4px; transform: rotate(-4deg); font-size: 11pt; }
+.c .paybox { border: 1px solid var(--rule); border-radius: 2px; padding: .6rem .8rem; margin: .8rem 0; break-inside: avoid; }
+.c .paybox h5 { margin: 0 0 .35rem; font-family: var(--body); font-weight: 500; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--brown-soft); }
+.c .paybox ul { margin: .2rem 0; padding-left: 1.1rem; }
+.c .thanks { margin-top: 1.4rem; font-family: var(--display); font-size: 13pt; color: var(--brown); }
+.c .fine { font-size: 8.5pt; color: var(--muted); margin-top: 1rem; }
+.c .muted { color: var(--muted); }
+.c .placeholder { border: 1px dashed var(--rule); border-radius: 8px; padding: 2rem; text-align: center; color: var(--muted); }
+
+/* Signed values filled in on the signing page and in the final record */
+.c .signed-val { display: inline-block; min-width: 6rem; border-bottom: 1px solid var(--ink); font-family: var(--display); }
+.c .signed-sig { display: inline-block; vertical-align: bottom; border-bottom: 1px solid var(--ink); min-width: 12rem; }
+.c .signed-sig img { display: block; height: 2.6rem; width: auto; max-width: 14rem; }
+.c .signed-init { display: inline-block; min-width: 2.6rem; text-align: center; border-bottom: 1px solid var(--ink); font-family: var(--display); font-style: italic; font-weight: 500; }
+
+@media (max-width: 900px) {
+  .sheet { padding: 1.2rem 1rem; }
+  .c .sig { grid-template-columns: 1fr; }
+}
