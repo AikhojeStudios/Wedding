@@ -713,7 +713,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
 
     const reg = REGIONS[s.region];
     const regionLine = (s.region === "custom" || s.region === "beyond")
-      ? `${esc(reg.label)}${s.regionName ? ": " + esc(s.regionName) : ""} · ${esc(reg.travel)}`
+      ? `${s.regionName ? esc(s.regionName) : esc(reg.label)} · ${k.travel > 0 ? esc(reg.travel) + " (" + money(k.travel) + ", see Section C)" : "Travel included"}`
       : `${esc(reg.label)} · ${esc(reg.travel)}`;
 
     let html = "";
@@ -745,7 +745,7 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--sand); font-
       <tr><td>${esc(c.name)}</td><td>${collInc}</td><td class="num">${k.collPrice ? money(k.collPrice) : "$________"}</td></tr></table>`;
     if (k.addonLines.length) {
       html += `<h3>Enhancements / Add-ons</h3><table><tr><th style="width:28%">Add-on</th><th>Description</th><th class="num" style="width:16%">Price</th></tr>` +
-        k.addonLines.map((l) => `<tr><td>${esc(l.a.name)}</td><td>${esc(l.a.desc)}${l.a.perHour ? ` (${l.qty} × ${money(l.unit)})` : ""}</td><td class="num">${money(l.amt)}</td></tr>`).join("") +
+        k.addonLines.map((l) => `<tr><td>${esc(l.a.name)}</td><td>${esc(l.unit !== l.a.price ? l.a.desc.replace(/\s*\(save[^)]*\)/i, "") : l.a.desc)}${l.a.perHour ? ` (${l.qty} × ${money(l.unit)})` : ""}</td><td class="num">${money(l.amt)}</td></tr>`).join("") +
         `</table>`;
     } else {
       html += `<p class="note">No add-ons selected.</p>`;
