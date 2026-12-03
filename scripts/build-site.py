@@ -363,6 +363,7 @@ def header(current=""):
     <nav aria-label="Primary">
       <ul class="nav-links" id="site-nav">
         {item("/gallery/", "Gallery", "gallery")}
+        {item("/services/", "Services", "services")}
         {item("/#film", "Film", "film")}
         {item("/#about", "About", "about")}
         {item("/#places", "Places", "places")}
@@ -444,7 +445,7 @@ def footer(home=False):
       <a href="/real-estate/">Real Estate Photography</a>
     </nav>
     <nav aria-label="Services" class="foot-links">
-      {" ".join(f'<a href="/{s["slug"]}/">{esc(s["nav"])}</a>' for s in SERVICES)} <a href="/blog/">Journal</a>
+      <a href="/services/">Services &amp; pricing</a> {" ".join(f'<a href="/{s["slug"]}/">{esc(s["nav"])}</a>' for s in SERVICES)} <a href="/blog/">Journal</a>
     </nav>
     <nav aria-label="Places" class="foot-links">
       {" ".join(f'<a href="/{a["slug"]}/">{esc(AREA_NAV_NAME[a["slug"]])}</a>' for a in places)}
@@ -1029,6 +1030,63 @@ def nice_date(d):
     return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
 
 
+def services_page():
+    url = f"{SITE}/services/"
+    title = "Wedding Photography & Film Services and Pricing | Aikhoje Studios"
+    desc = ("Wedding photography, wedding films, elopements and photo + video collections by Aikhoje Studios, "
+            "with starting prices and add-ons. Coastal North Carolina and worldwide.")
+    # Structured data lists the services only. Prices stay out of schema.
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+         "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#business"},
+         "breadcrumb": {"@id": url + "#breadcrumb"}, "inLanguage": "en-US"},
+        {"@type": "ItemList", "@id": url + "#services", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": sv["name"], "url": f"{SITE}/{sv['slug']}/"} for i, sv in enumerate(SERVICES, 1)]},
+        breadcrumb(url, "Services")]}
+    groups = []
+    for gi, (gname, gid, items) in enumerate(CONTENT.PRICING, 1):
+        cards = []
+        for name, price, inc, link in items:
+            lis = "".join(f"<li>{esc(x)}</li>" for x in inc.split(" · "))
+            more = f'<a href="/{link}/">More about {esc(page_name(link).lower())}</a>' if link else ""
+            cards.append(f'<li class="price-card"><h3>{esc(name)}</h3><p class="from"><span>Starting at</span>${price:,}</p><ul>{lis}</ul>{more}</li>')
+        groups.append(f"""    <div class="price-group" id="{gid}">
+      <p class="label"><b>{["I", "II", "III"][gi - 1]}</b> · {esc(gname)}</p>
+      <ul class="price-list">
+        {chr(10).join("        " + c for c in cards).strip()}
+      </ul>
+    </div>""")
+    addons = "\n        ".join(
+        f'<li><span>{f"""<a href="/{l}/">{esc(n)}</a>""" if l else esc(n)}</span><b>{esc(p)}</b></li>' for n, p, l in CONTENT.ADDONS)
+    body = f"""{head(title, desc, "/services/", [schema])}{header("services")}
+<main id="content">
+
+<section class="sec" aria-labelledby="page-title">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 4.5rem">
+    <div class="sec-head">
+      <p class="label">Aikhoje Studios · Services</p>
+      <h1 id="page-title" class="title" style="font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05">Services <em>&amp; pricing.</em></h1>
+      <p class="body" style="max-width: 38rem">Wedding photography and wedding films from one team, for elopements, courthouse weddings and full celebrations. Every collection can be tailored to your day; these are the starting points.</p>
+    </div>
+{chr(10).join(groups)}
+    <div class="price-group" id="add-ons" style="max-width: 760px">
+      <p class="label"><b>IV</b> · Add-ons</p>
+      <ul class="addon-list">
+        {addons}
+      </ul>
+    </div>
+    <div class="sec-head" style="max-width: 640px">
+      <p class="body">Not sure which fits? Tell me about your day and I’ll put together a collection and a custom quote. I reply to every inquiry within 24 hours.</p>
+      <div class="btn-row" style="justify-content: center; margin-top: 1rem"><a class="btn btn-sand" href="#contact">Inquire about your date</a><a class="btn btn-line" href="/gallery/">View the gallery</a></div>
+    </div>
+  </div>
+</section>
+{reviews_section("Kind Words")}
+{inquiry("Your Story", "Services")}
+{footer()}"""
+    write("services/index.html", body)
+
+
 def blog_index():
     url = f"{SITE}/blog/"
     title = "Journal: Wedding Planning Notes | Aikhoje Studios"
@@ -1155,7 +1213,7 @@ def redirect(rel, target):
 
 def sitemap():
     urls = [(f"{SITE}/", "1.0"), (f"{SITE}/gallery/", "0.9")] + [(f"{SITE}/{a['slug']}/", "0.8") for a in AREAS]
-    urls += [(f"{SITE}/{sv['slug']}/", "0.8") for sv in SERVICES]
+    urls += [(f"{SITE}/services/", "0.8")] + [(f"{SITE}/{sv['slug']}/", "0.8") for sv in SERVICES]
     urls += [(f"{SITE}/blog/", "0.6")] + [(f"{SITE}/blog/{p['slug']}/", "0.6") for p in POSTS]
     urls += [(f"{SITE}/real-estate/", "0.5")]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1180,6 +1238,7 @@ def llms_txt():
         "## Main pages",
         f"- [Home]({SITE}/)",
         f"- [Gallery]({SITE}/gallery/)",
+        f"- [Services and pricing]({SITE}/services/)",
     ] + [f"- [{sv['name']}]({SITE}/{sv['slug']}/)" for sv in SERVICES] + [
         "",
         "## Service areas",
@@ -1209,6 +1268,7 @@ if __name__ == "__main__":
         area_page(a)
     for sv in SERVICES:
         service_page(sv)
+    services_page()
     blog_index()
     for p in POSTS:
         post_page(p)
