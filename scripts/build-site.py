@@ -1043,21 +1043,11 @@ def services_page():
         {"@type": "ItemList", "@id": url + "#services", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": sv["name"], "url": f"{SITE}/{sv['slug']}/"} for i, sv in enumerate(SERVICES, 1)]},
         breadcrumb(url, "Services")]}
-    groups = []
-    for gi, (gname, gid, items) in enumerate(CONTENT.PRICING, 1):
-        cards = []
-        for name, price, inc, link in items:
-            lis = "".join(f"<li>{esc(x)}</li>" for x in inc.split(" · "))
-            more = f'<a href="/{link}/">More about {esc(page_name(link).lower())}</a>' if link else ""
-            cards.append(f'<li class="price-card"><h3>{esc(name)}</h3>{f'<p class="from"><span>Starting at</span>${price:,}</p>' if price else ''}<ul>{lis}</ul>{more}</li>')
-        groups.append(f"""    <div class="price-group" id="{gid}">
-      <p class="label"><b>{["I", "II", "III"][gi - 1]}</b> · {esc(gname)}</p>
-      <ul class="price-list">
-        {chr(10).join("        " + c for c in cards).strip()}
-      </ul>
-    </div>""")
-    addons = "\n        ".join(
-        f'<li><span>{f"""<a href="/{l}/">{esc(n)}</a>""" if l else esc(n)}</span>{f"<b>{esc(p)}</b>" if p else ""}</li>' for n, p, l in CONTENT.ADDONS)
+    cards = "\n        ".join(
+        f'<li class="price-card"><h3>{esc(n)}</h3>'
+        + (f'<p class="from"><span>Starting at</span>${p:,}</p>' if p else "")
+        + f'<p class="body" style="font-size: 1rem">{esc(d)}</p><a href="/{l}">Learn more</a></li>'
+        for n, p, d, l in CONTENT.MAIN_SERVICES)
     body = f"""{head(title, desc, "/services/", [schema])}{header("services")}
 <main id="content">
 
@@ -1068,15 +1058,12 @@ def services_page():
       <h1 id="page-title" class="title" style="font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05">Services <em>&amp; pricing.</em></h1>
       <p class="body" style="max-width: 38rem">Wedding photography and wedding films from one team, for elopements, courthouse weddings and full celebrations. Every collection can be tailored to your day, and I’ll send a custom quote for yours.</p>
     </div>
-{chr(10).join(groups)}
-    <div class="price-group" id="add-ons" style="max-width: 760px">
-      <p class="label"><b>IV</b> · Add-ons</p>
-      <ul class="addon-list">
-        {addons}
-      </ul>
-    </div>
+    <ul class="price-list">
+        {cards}
+    </ul>
+    <p class="body" style="text-align: center; max-width: 40rem; margin: -2rem auto 0">{esc(CONTENT.ADDON_LINE)}</p>
     <div class="sec-head" style="max-width: 640px">
-      <p class="body">Not sure which fits? Tell me about your day and I’ll put together a collection and a custom quote. I reply to every inquiry within 24 hours.</p>
+      <p class="body">Tell me about your day and I’ll put together a custom quote. I reply to every inquiry within 24 hours.</p>
       <div class="btn-row" style="justify-content: center; margin-top: 1rem"><a class="btn btn-sand" href="#contact">Inquire about your date</a><a class="btn btn-line" href="/gallery/">View the gallery</a></div>
     </div>
   </div>

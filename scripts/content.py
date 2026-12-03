@@ -399,36 +399,14 @@ POSTS = [
 ]
 
 # ---------------------------------------------------------------------------------------------
-# Main services page (/services/). Starting prices are shown ONLY for elopement photo, elopement film and courthouse (Fu, Dec 2026); everything else is listed without a price.
-# One universal price list (the lowest price of each collection in the Contract Builder's price book).
-# Prices appear on this page only: not on town pages, not in structured data, not in Google Business Profile.
+# Main services page (/services/): kept deliberately slim (Fu, Dec 2026).
+# Main services only, no tiers. Starting prices only where listed; Photo + Video has no price.
 # ---------------------------------------------------------------------------------------------
 
-PRICING = [
-    ("Photography", "photo", [
-        ("Elopement & Micro-Wedding", 1200, "One photographer · Up to four hours of coverage · Up to 30 guests · Fully edited gallery · Online gallery and print release", "elopement-photographer"),
-        ("Courthouse Wedding", 700, "One photographer · One hour of coverage · Fully edited gallery · Online gallery and print release", "elopement-photographer"),
-        ("Signature Photo", None, "One lead photographer · Full-day coverage (8 hours) · Fully edited gallery · Online gallery and print release", None),
-        ("Two-Shooter Photo", None, "Two photographers · Eight hours of coverage · Fully edited gallery · Online gallery and print release", None),
-    ]),
-    ("Wedding Films", "film", [
-        ("Elopement & Micro-Wedding Film", 1200, "One videographer · Up to four hours of coverage · Up to 30 guests · 2–3 minute highlight film · Full ceremony edit · Wireless microphones for vows", "wedding-videographer"),
-        ("Signature Film", None, "One videographer · Full-day coverage (8 hours) · 4–6 minute highlight film · Full ceremony edit · Full toasts and speeches edit · Wireless microphones and backup audio recorder", "wedding-videographer"),
-        ("Two-Shooter Film", None, "Two videographers · Eight hours of coverage · 5–7 minute highlight film · 60-second social teaser · Multi-camera ceremony edit · Full toasts and speeches edit", "wedding-videographer"),
-    ]),
-    ("Photo + Video", "both", [
-        ("Photo + Video", None, "Two shooters, one for photographs and one for film · Eight hours of coverage · Fully edited gallery · 3–5 minute highlight film · Online gallery and print release", "wedding-videographer"),
-    ]),
+MAIN_SERVICES = [
+    ("Wedding Photography", 1200, "Elopements and micro-weddings through full-day coverage, with one or two photographers.", "gallery/"),
+    ("Wedding Film", 1200, "Highlight films, full ceremony and toast edits, and Super 8 or 16mm motion film.", "wedding-videographer/"),
+    ("Photo + Video", None, "Photographs and film from one team, on one plan and one timeline.", "wedding-videographer/"),
+    ("Courthouse Weddings", 700, "An hour of coverage for the ceremony, the signatures and portraits on the steps.", "elopement-photographer/"),
 ]
-
-ADDONS = [
-    ("Film photography (35mm / medium format)", None, "film-wedding-photographer"),
-    ("Super 8 / 16mm motion film", None, "film-wedding-photographer"),
-    ("Portrait Experience", None, None),
-    ("Engagement session (60–90 minutes)", None, None),
-    ("Rehearsal coverage (two hours)", None, None),
-    ("Second photographer", None, None),
-    ("Full ceremony film", None, None),
-    ("Full toasts film", None, None),
-    ("Additional coverage hour", None, None),
-]
+ADDON_LINE = "Also available: film photography (35mm and medium format), Super 8 and 16mm, the Portrait Experience, engagement sessions and rehearsal coverage."
