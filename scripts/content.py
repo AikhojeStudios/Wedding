@@ -399,7 +399,7 @@ POSTS = [
 ]
 
 # ---------------------------------------------------------------------------------------------
-# Main services page (/services/) with "starting at" prices.
+# Main services page (/services/). Starting prices are shown ONLY for elopement photo, elopement film and courthouse (Fu, Dec 2026); everything else is listed without a price.
 # One universal price list (the lowest price of each collection in the Contract Builder's price book).
 # Prices appear on this page only: not on town pages, not in structured data, not in Google Business Profile.
 # ---------------------------------------------------------------------------------------------
@@ -408,27 +408,27 @@ PRICING = [
     ("Photography", "photo", [
         ("Elopement & Micro-Wedding", 1200, "One photographer · Up to four hours of coverage · Up to 30 guests · Fully edited gallery · Online gallery and print release", "elopement-photographer"),
         ("Courthouse Wedding", 700, "One photographer · One hour of coverage · Fully edited gallery · Online gallery and print release", "elopement-photographer"),
-        ("Signature Photo", 2200, "One lead photographer · Full-day coverage (8 hours) · Fully edited gallery · Online gallery and print release", None),
-        ("Two-Shooter Photo", 2800, "Two photographers · Eight hours of coverage · Fully edited gallery · Online gallery and print release", None),
+        ("Signature Photo", None, "One lead photographer · Full-day coverage (8 hours) · Fully edited gallery · Online gallery and print release", None),
+        ("Two-Shooter Photo", None, "Two photographers · Eight hours of coverage · Fully edited gallery · Online gallery and print release", None),
     ]),
     ("Wedding Films", "film", [
         ("Elopement & Micro-Wedding Film", 1200, "One videographer · Up to four hours of coverage · Up to 30 guests · 2–3 minute highlight film · Full ceremony edit · Wireless microphones for vows", "wedding-videographer"),
-        ("Signature Film", 2600, "One videographer · Full-day coverage (8 hours) · 4–6 minute highlight film · Full ceremony edit · Full toasts and speeches edit · Wireless microphones and backup audio recorder", "wedding-videographer"),
-        ("Two-Shooter Film", 3400, "Two videographers · Eight hours of coverage · 5–7 minute highlight film · 60-second social teaser · Multi-camera ceremony edit · Full toasts and speeches edit", "wedding-videographer"),
+        ("Signature Film", None, "One videographer · Full-day coverage (8 hours) · 4–6 minute highlight film · Full ceremony edit · Full toasts and speeches edit · Wireless microphones and backup audio recorder", "wedding-videographer"),
+        ("Two-Shooter Film", None, "Two videographers · Eight hours of coverage · 5–7 minute highlight film · 60-second social teaser · Multi-camera ceremony edit · Full toasts and speeches edit", "wedding-videographer"),
     ]),
     ("Photo + Video", "both", [
-        ("Photo + Video", 3800, "Two shooters, one for photographs and one for film · Eight hours of coverage · Fully edited gallery · 3–5 minute highlight film · Online gallery and print release", "wedding-videographer"),
+        ("Photo + Video", None, "Two shooters, one for photographs and one for film · Eight hours of coverage · Fully edited gallery · 3–5 minute highlight film · Online gallery and print release", "wedding-videographer"),
     ]),
 ]
 
 ADDONS = [
-    ("Film photography (35mm / medium format)", "from $250", "film-wedding-photographer"),
-    ("Super 8 / 16mm motion film", "from $1,200", "film-wedding-photographer"),
-    ("Portrait Experience", "from $1,800", None),
-    ("Engagement session (60–90 minutes)", "$500", None),
-    ("Rehearsal coverage (two hours)", "$450", None),
-    ("Second photographer", "$600", None),
-    ("Full ceremony film", "$600", None),
-    ("Full toasts film", "$400", None),
-    ("Additional coverage hour", "$350 per shooter", None),
+    ("Film photography (35mm / medium format)", None, "film-wedding-photographer"),
+    ("Super 8 / 16mm motion film", None, "film-wedding-photographer"),
+    ("Portrait Experience", None, None),
+    ("Engagement session (60–90 minutes)", None, None),
+    ("Rehearsal coverage (two hours)", None, None),
+    ("Second photographer", None, None),
+    ("Full ceremony film", None, None),
+    ("Full toasts film", None, None),
+    ("Additional coverage hour", None, None),
 ]

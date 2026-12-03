@@ -1033,8 +1033,8 @@ def nice_date(d):
 def services_page():
     url = f"{SITE}/services/"
     title = "Wedding Photography & Film Services and Pricing | Aikhoje Studios"
-    desc = ("Wedding photography, wedding films, elopements and photo + video collections by Aikhoje Studios, "
-            "with starting prices and add-ons. Coastal North Carolina and worldwide.")
+    desc = ("Wedding photography, wedding films, elopements, courthouse weddings and photo + video collections by Aikhoje Studios, "
+            "plus add-ons. Coastal North Carolina and worldwide.")
     # Structured data lists the services only. Prices stay out of schema.
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
@@ -1049,7 +1049,7 @@ def services_page():
         for name, price, inc, link in items:
             lis = "".join(f"<li>{esc(x)}</li>" for x in inc.split(" · "))
             more = f'<a href="/{link}/">More about {esc(page_name(link).lower())}</a>' if link else ""
-            cards.append(f'<li class="price-card"><h3>{esc(name)}</h3><p class="from"><span>Starting at</span>${price:,}</p><ul>{lis}</ul>{more}</li>')
+            cards.append(f'<li class="price-card"><h3>{esc(name)}</h3>{f'<p class="from"><span>Starting at</span>${price:,}</p>' if price else ''}<ul>{lis}</ul>{more}</li>')
         groups.append(f"""    <div class="price-group" id="{gid}">
       <p class="label"><b>{["I", "II", "III"][gi - 1]}</b> · {esc(gname)}</p>
       <ul class="price-list">
@@ -1057,7 +1057,7 @@ def services_page():
       </ul>
     </div>""")
     addons = "\n        ".join(
-        f'<li><span>{f"""<a href="/{l}/">{esc(n)}</a>""" if l else esc(n)}</span><b>{esc(p)}</b></li>' for n, p, l in CONTENT.ADDONS)
+        f'<li><span>{f"""<a href="/{l}/">{esc(n)}</a>""" if l else esc(n)}</span>{f"<b>{esc(p)}</b>" if p else ""}</li>' for n, p, l in CONTENT.ADDONS)
     body = f"""{head(title, desc, "/services/", [schema])}{header("services")}
 <main id="content">
 
@@ -1066,7 +1066,7 @@ def services_page():
     <div class="sec-head">
       <p class="label">Aikhoje Studios · Services</p>
       <h1 id="page-title" class="title" style="font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05">Services <em>&amp; pricing.</em></h1>
-      <p class="body" style="max-width: 38rem">Wedding photography and wedding films from one team, for elopements, courthouse weddings and full celebrations. Every collection can be tailored to your day; these are the starting points.</p>
+      <p class="body" style="max-width: 38rem">Wedding photography and wedding films from one team, for elopements, courthouse weddings and full celebrations. Every collection can be tailored to your day, and I’ll send a custom quote for yours.</p>
     </div>
 {chr(10).join(groups)}
     <div class="price-group" id="add-ons" style="max-width: 760px">
