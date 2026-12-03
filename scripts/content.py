@@ -407,7 +407,7 @@ POSTS = [
 PRICING = [
     ("Photography", "photo", [
         ("Elopement & Micro-Wedding", 1200, "One photographer · Up to four hours of coverage · Up to 30 guests · Fully edited gallery · Online gallery and print release", "elopement-photographer"),
-        ("Courthouse Wedding", 450, "One photographer · One hour of coverage · Fully edited gallery · Online gallery and print release", "elopement-photographer"),
+        ("Courthouse Wedding", 700, "One photographer · One hour of coverage · Fully edited gallery · Online gallery and print release", "elopement-photographer"),
         ("Signature Photo", 2200, "One lead photographer · Full-day coverage (8 hours) · Fully edited gallery · Online gallery and print release", None),
         ("Two-Shooter Photo", 2800, "Two photographers · Eight hours of coverage · Fully edited gallery · Online gallery and print release", None),
     ]),
