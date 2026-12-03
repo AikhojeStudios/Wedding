@@ -584,7 +584,7 @@ def homepage():
   <script>(function(){{var p=window.__cover;if(!p)return;var i=document.getElementById("cover-img");i.src=p[0];i.srcset=p[1]+" 640w, "+p[0]+" 1000w";i.alt=p[2];}})();</script>
   <div class="title-copy">
     <h1 id="page-title">Love written <em>in light.</em></h1>
-    <p class="body" style="max-width: 34rem">Intimate, editorial wedding photography and film for couples who want their day remembered as it felt — not just as it looked. Outer Banks, Hampton Roads &amp; coastal North Carolina, available worldwide.</p>
+    <p class="body" style="max-width: 34rem">Intimate, editorial wedding photography and film for couples who want their day remembered as it felt — not just as it looked. Coastal North Carolina &amp; Virginia, available worldwide.</p>
     <div class="btn-row">
       <a class="btn btn-sand" href="#contact">Inquire about your date</a>
       <a class="btn btn-line" href="/gallery/">View the gallery</a>
