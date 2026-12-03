@@ -32,6 +32,12 @@ function doPost(e) {
     // Bot check: suspected bots get a normal "success" reply (so they move on), but no email,
     // no auto-reply — they're only logged to the "Blocked" tab of the sheet so nothing real is lost.
     var reasons = botReasons_(data);
+    // Pitches and copy-paste spam: any one of these is enough to block (still logged to "Blocked").
+    var hard = pitchReasons_(data);
+    if (hard.length) {
+      logBlocked_(page, data, hard.concat(reasons));
+      return json_({ success: true });
+    }
     if (reasons.length >= 2) {
       logBlocked_(page, data, reasons);
       return json_({ success: true });
@@ -107,6 +113,48 @@ function botReasons_(data) {
 
   var local = String(data.email || '').split('@')[0];
   if ((local.match(/\./g) || []).length >= 3) r.push('dotted throwaway email');
+  return r;
+}
+
+// Senders and phrases to block outright. Add to these lists whenever a new pitch gets through.
+var BLOCKED_EMAIL_DOMAINS = ['oaktrace.co'];
+var BLOCKED_PHRASES = [
+  'are you guys doing weddings or real estate',
+  'new york savings',
+  'quick one:',
+  'seo', 'backlink', 'guest post', 'web design', 'website redesign', 'rank on google', 'first page of google',
+  'lead generation', 'merchant cash', 'business funding', 'working capital', 'line of credit', 'sba loan'
+];
+
+/**
+ * Sales pitches typed or pasted into the form by people (or scripts) rather than couples or agents.
+ * Any single reason blocks the submission.
+ */
+function pitchReasons_(data) {
+  var r = [];
+  var email = String(data.email || data.Email || '').toLowerCase();
+  var domain = email.split('@')[1] || '';
+  if (BLOCKED_EMAIL_DOMAINS.some(function (d) { return domain === d || domain.slice(-(d.length + 1)) === '.' + d; })) {
+    r.push('blocked sender domain');
+  }
+
+  var name = String(data.Name || '').trim();
+  if (name.length > 60 || name.split(/\s+/).length > 6 || /[?!@]|\d{3}|https?:/i.test(name)) r.push('a message typed into the Name box');
+
+  var keys = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_'; });
+  var long = keys.map(function (k) { return String(data[k] || '').trim(); }).filter(function (v) { return v.length >= 40; });
+  for (var i = 0; i < long.length; i++) {
+    for (var j = i + 1; j < long.length; j++) {
+      var a = long[i].slice(0, 40), b = long[j].slice(0, 40);
+      if (a === b) { r.push('the same text pasted into several boxes'); i = long.length; break; }
+    }
+  }
+
+  var all = keys.map(function (k) { return String(data[k] || ''); }).join(' ').toLowerCase();
+  var hit = BLOCKED_PHRASES.filter(function (p) {
+    return p.length <= 3 ? new RegExp('\\b' + p + '\\b').test(all) : all.indexOf(p) !== -1;
+  });
+  if (hit.length) r.push('sales pitch wording (' + hit.join(', ') + ')');
   return r;
 }
 
