@@ -9,7 +9,7 @@
       "@id": "https://aikhojestudios.com/#business",
       "name": "Aikhoje Studios",
       "url": "https://aikhojestudios.com/",
-      "image": "https://aikhojestudios.com/images/og.jpg",
+      "image": "https://aikhojestudios.com/images/og-autumn-couple.jpg",
       "email": "aikhojestudios@gmail.com",
       "telephone": "+1-508-762-8168",
       "alternateName": "Aikhoje Studios Wedding Photography & Film",
@@ -28,10 +28,15 @@
       ],
       "address": {
         "@type": "PostalAddress",
+        "addressLocality": "Elizabeth City",
         "addressRegion": "NC",
         "addressCountry": "US"
       },
       "areaServed": [
+        {
+          "@type": "City",
+          "name": "Elizabeth City, North Carolina"
+        },
         {
           "@type": "Place",
           "name": "Outer Banks, North Carolina"
@@ -51,6 +56,22 @@
         {
           "@type": "State",
           "name": "Virginia"
+        },
+        {
+          "@type": "City",
+          "name": "Williamsburg, Virginia"
+        },
+        {
+          "@type": "City",
+          "name": "Richmond, Virginia"
+        },
+        {
+          "@type": "Place",
+          "name": "Raleigh-Durham, North Carolina"
+        },
+        {
+          "@type": "City",
+          "name": "Wilmington, North Carolina"
         },
         {
           "@type": "Place",
